@@ -123,3 +123,61 @@ Os itens 2, 3 e 4 da seção 1.3 continuam valendo. O item 1 (métrica) passa a 
 - `gateway` com Ca = 1, importado só pelo `main`;
 - cada feature com Ce ⊆ {`ports`, `schemas`};
 - `llm` removido.
+
+## 4. Handoff para o agente e escala da refatoração
+
+**Agente:** Claude Code (modelo Claude Opus 5.5), conduzido nesta mesma sessão, depois do piloto e da revisão 1.
+
+**O que foi entregue ao agente (o pacote do handoff):**
+1. Este plano, com a revisão 1 e o critério de pronto revisado (seção 3.1).
+2. A suíte de caracterização como contrato imutável: é proibido editar `tests/characterization/`.
+   Mesmos status e mesmos corpos, inclusive os erros 422 e 502.
+3. O script de métrica e a regra de aceite abaixo.
+4. As restrições do enunciado:
+   - não tocar em `provider-fake/`, `edge/` e `data/`;
+   - manter rotas e modos de resposta (todos síncronos, com `def`);
+   - manter um modelo large por trás de cada capacidade;
+   - não reescrever do zero, só mover responsabilidades.
+5. A ordem dos passos:
+   - (A) `extraction` e `suggestion` como classes que recebem a porta;
+   - (B) `report` e `tickets` com a porta `TicketSource`, leitura do ambiente no `main` e remoção de
+     `config` e `llm`.
+
+**Regra de aceite de cada passo:** quem decide é o resultado, não a explicação do agente.
+- `python3 metrics/coupling.py app/helpdesk <passo>` confere o critério da seção 3.1: zona de dor,
+  Ca do `gateway` e Ce das features.
+- `docker compose up -d --build --wait` seguido de `python3 -m unittest discover -s tests/characterization`.
+- Os dois `grep` do critério 3 (modelos físicos e chaves dos providers em `app/`).
+- Um passo só é aceito com tudo verde. Se algo falha, a proposta é rejeitada e refeita, sem mexer
+  na régua nem na suíte.
+
+**Registro do que o agente produziu e do que foi aceito:**
+
+| Passo | Proposta do agente | Métrica | Suíte | Decisão |
+|---|---|---|---|---|
+| Piloto | Porta, adaptador e `Classifier`, com o nome da capacidade em `config` | `config` piorou: Ca de 6 para 7, D = 1,00 | 8/8 | **Rejeitada a parte do `config`** (revisão 1). Porta e adaptador aceitos. |
+| A | `OrderExtractor` e `ReplySuggester` recebendo a porta; `CAPABILITY` em cada módulo | `config` com Ca de 7 para 4; `llm` com Ca 1 (D = 0,50); features com Ce = {`ports`, `schemas`} | não rodada no passo A, só no fim do passo B, cobrindo os dois | Aceito para continuar (passo intermediário, sem commit próprio) |
+| B | `TopicsReporter(model, tickets, batch_size)`, `TicketFile(TicketSource)`, ambiente lido no `main`, `config.py` e `llm.py` removidos, `env_file` tirado do serviço `app`, SDK `anthropic` tirado do `requirements.txt` | só `schemas` na zona de dor; `gateway` com Ca 1, só o `main`; `ports` com A 1,00 e D 0,00 | **8/8** (82,6 s) | **Aceito** |
+
+O agente foi bom no trabalho mecânico: mover código, manter os corpos de erro idênticos, montar a
+composição. A decisão estrutural que importava, eliminar o `config` em vez de enxugá-lo, não veio
+do agente. Veio da medição do piloto, e o plano original, também escrito com o agente, errava nela.
+É o motivo de a métrica e a suíte serem os juízes, e não a explicação do agente.
+
+## 5. Resultado na tag `v2-decoupled`
+
+`metrics/results/v2-decoupled.csv` e `v2-decoupled.svg`:
+
+| Componente | Ca | Ce | I | A | D | Leitura |
+|---|---|---|---|---|---|---|
+| classification, extraction, suggestion, report | 1 | 2 | 0,67 | 0,00 | 0,33 | Features: dependem só de `ports` e `schemas` |
+| gateway | 1 | 1 | 0,50 | 0,00 | 0,50 | Adaptador: só o `main` o importa; depende da porta que implementa |
+| tickets | 1 | 1 | 0,50 | 0,00 | 0,50 | Adaptador do arquivo: mesma forma do `gateway` |
+| ports | 6 | 0 | 0,00 | 1,00 | 0,00 | Abstrato e estável: sobre a Main Sequence |
+| main | 0 | 7 | 1,00 | 0,00 | 0,00 | Ponto de composição |
+| schemas | 5 | 0 | 0,00 | 0,00 | 1,00 | Zona de dor pela fórmula; declarado estável por natureza (ADR 0006) |
+
+Critério de pronto revisado: **cumprido**.
+- `grep -rE "gpt-fake|claude-fake" app/` e o `grep` das chaves não retornam nada.
+- `docker compose exec app env` não tem as chaves dos providers.
+- A suíte passa sem alteração (`git diff v1-coupled -- tests/characterization/` vazio).

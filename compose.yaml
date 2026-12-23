@@ -17,7 +17,7 @@ services:
 
   app:
     build: ./app
-    env_file: .env   # piloto: as features ainda não migradas falam direto com os providers
+    # Sem env_file: a aplicação não recebe as chaves dos providers, só a chave virtual do gateway.
     environment:
       GATEWAY_URL: http://gateway:4000/v1
       GATEWAY_API_KEY: ${HELPDESK_GATEWAY_KEY}

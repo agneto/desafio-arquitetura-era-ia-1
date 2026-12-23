@@ -1,8 +1,10 @@
 # Helpdesk com IA: da integração frágil à arquitetura resiliente
 
-> Estado deste commit (`v1-coupled`): a aplicação **exatamente como foi recebida**, mais a suíte de
-> caracterização e o diagnóstico. O enunciado completo continua no
-> [repositório base](https://github.com/devfullcycle/desafio-arquitetura-era-ia-1).
+> Estado deste commit (`v2-decoupled`): a aplicação refatorada atrás do AI Gateway (LiteLLM), com o
+> **mesmo comportamento externo** da recebida. As rotas continuam síncronas, há um modelo large por
+> capacidade e a suíte de caracterização passa sem alteração. Plano, piloto e handoff:
+> [`docs/refactoring-plan.md`](docs/refactoring-plan.md). Medições: `metrics/results/`. O enunciado
+> completo continua no [repositório base](https://github.com/devfullcycle/desafio-arquitetura-era-ia-1).
 
 ## Visão geral
 
@@ -12,8 +14,14 @@ forma síncrona e sem timeout nem retry configurados (valem os padrões dos SDKs
 2 novas tentativas). Quando um provider cai, as features dele respondem `500`. Quando ele trava, as
 requisições prendem threads até o pool de 40 se esgotar, e aí o helpdesk inteiro para, inclusive o `/health`.
 
-Este commit não muda `app/`. Ele reproduz as quatro dores do cenário e fixa o comportamento atual
-numa suíte de caracterização, que serve de rede de segurança para a refatoração.
+Na `v2-decoupled`, a aplicação pede **capacidades lógicas** ao gateway com uma chave virtual
+própria. São quatro: `ticket-classification`, `reply-suggestion`, `topics-report` e `order-extraction`.
+- Provider, modelo físico e credencial ficam só em `gateway/`.
+- Quem chama o gateway é um único componente, `app/helpdesk/gateway.py`, montado pelo `main.py`.
+- As features dependem só da porta `LanguageModel` (`ports.py`).
+
+Governança, resiliência e os novos modos de execução entram depois desta tag. Por isso, nesta tag a
+aplicação ainda sofre as dores 1 a 3.
 
 ## Diagnóstico da v1
 
@@ -147,6 +155,19 @@ cp .env.example .env
 docker compose up -d --build --wait
 curl -s localhost:8000/health
 ```
+
+O compose sobe `provider-fake`, `edge`, `app`, `gateway` (LiteLLM Proxy, porta 4000) e `gateway-db`
+(Postgres das chaves virtuais). A chave virtual da aplicação é criada sem passo manual pelo
+`gateway/start.sh`, e o serviço `gateway` só fica saudável depois disso.
+
+### Métrica de acoplamento
+
+```bash
+python3 metrics/coupling.py app/helpdesk main                  # o checkout atual
+git worktree add ../v1 v1-coupled && python3 metrics/coupling.py ../v1/app/helpdesk v1-coupled
+```
+
+Grava `metrics/results/<nome>.csv` e `metrics/results/<nome>.svg` (gráfico A × I com a Main Sequence).
 
 ### Suíte de caracterização
 
