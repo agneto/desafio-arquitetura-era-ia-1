@@ -1,0 +1,653 @@
+{
+  "_origem": "Respostas da aplicação recebida (v1-coupled), gravadas pela borda (localhost:8000) em 2026-12-22, com o provider-fake em modo normal.",
+  "classification": [
+    {
+      "request": {
+        "ticket_id": "TK-00042",
+        "text": "Meu pedido #481516 não chegou e já passou do prazo, urgente"
+      },
+      "response": {
+        "ticket_id": "TK-00042",
+        "category": "delivery",
+        "priority": "high"
+      }
+    },
+    {
+      "request": {
+        "ticket_id": "TK-00001",
+        "text": "O código de rastreio do pedido não mostra nenhuma atualização. Aguardo retorno. Obrigado desde já. Sou cliente da loja há bastante tempo. Moro em Campinas, caso ajude."
+      },
+      "response": {
+        "ticket_id": "TK-00001",
+        "category": "delivery",
+        "priority": "medium"
+      }
+    },
+    {
+      "request": {
+        "ticket_id": "TK-00002",
+        "text": "Tenho aqui a nota fiscal 530720. O produto veio quebrado na caixa, pedido #605065. Sou cliente da loja há bastante tempo. Fico no aguardo de uma solução."
+      },
+      "response": {
+        "ticket_id": "TK-00002",
+        "category": "product_defect",
+        "priority": "medium"
+      }
+    },
+    {
+      "request": {
+        "ticket_id": "TK-00004",
+        "text": "O cupom de desconto não foi aplicado na minha compra. Referente ao pedido nº 732789. Moro em Campinas, caso ajude. Fico no aguardo de uma solução. Já tentei resolver pelo chat, sem sucesso."
+      },
+      "response": {
+        "ticket_id": "TK-00004",
+        "category": "other",
+        "priority": "medium"
+      }
+    },
+    {
+      "request": {
+        "ticket_id": "TK-00007",
+        "text": "Não consigo acompanhar o rastreio da entrega de o notebook 14 polegadas. Fico no aguardo de uma solução. Podem me ajudar, por favor? Já tentei resolver pelo chat, sem sucesso."
+      },
+      "response": {
+        "ticket_id": "TK-00007",
+        "category": "delivery",
+        "priority": "medium"
+      }
+    },
+    {
+      "request": {
+        "ticket_id": "TK-00011",
+        "text": "Queria elogiar o atendimento que recebi semana passada. Referente ao pedido nº 942960. Vou abrir uma reclamação no Procon. Já tentei resolver pelo chat, sem sucesso."
+      },
+      "response": {
+        "ticket_id": "TK-00011",
+        "category": "other",
+        "priority": "high"
+      }
+    },
+    {
+      "request": {
+        "ticket_id": "TK-00012",
+        "text": "Quero atualizar o cadastro com meu novo endereço de e-mail. É só uma dúvida. Obrigado desde já. Aguardo retorno. Fico no aguardo de uma solução. Sou cliente da loja há bastante tempo."
+      },
+      "response": {
+        "ticket_id": "TK-00012",
+        "category": "other",
+        "priority": "low"
+      }
+    },
+    {
+      "request": {
+        "ticket_id": "TK-00015",
+        "text": "Tenho aqui a nota fiscal 197527. Preciso fazer a troca do pedido 972600 porque o tamanho não serviu. Podem me ajudar, por favor? Aguardo retorno. Fico no aguardo de uma solução."
+      },
+      "response": {
+        "ticket_id": "TK-00015",
+        "category": "exchange_return",
+        "priority": "medium"
+      }
+    },
+    {
+      "request": {
+        "ticket_id": "TK-00021",
+        "text": "Fiz o pix de o produto e o pagamento consta como pendente. Referente ao pedido nº 761286. Prefiro contato por e-mail. Sou cliente da loja há bastante tempo."
+      },
+      "response": {
+        "ticket_id": "TK-00021",
+        "category": "payment",
+        "priority": "medium"
+      }
+    }
+  ],
+  "extraction": [
+    {
+      "request": {
+        "ticket_id": "TK-00042",
+        "text": "Meu pedido #481516 não chegou e já passou do prazo, urgente"
+      },
+      "response": {
+        "ticket_id": "TK-00042",
+        "order_number": "#481516",
+        "product": null
+      }
+    },
+    {
+      "request": {
+        "ticket_id": "TK-00001",
+        "text": "O código de rastreio do pedido não mostra nenhuma atualização. Aguardo retorno. Obrigado desde já. Sou cliente da loja há bastante tempo. Moro em Campinas, caso ajude."
+      },
+      "response": {
+        "ticket_id": "TK-00001",
+        "order_number": null,
+        "product": null
+      }
+    },
+    {
+      "request": {
+        "ticket_id": "TK-00002",
+        "text": "Tenho aqui a nota fiscal 530720. O produto veio quebrado na caixa, pedido #605065. Sou cliente da loja há bastante tempo. Fico no aguardo de uma solução."
+      },
+      "response": {
+        "ticket_id": "TK-00002",
+        "order_number": "#605065",
+        "product": null
+      }
+    },
+    {
+      "request": {
+        "ticket_id": "TK-00004",
+        "text": "O cupom de desconto não foi aplicado na minha compra. Referente ao pedido nº 732789. Moro em Campinas, caso ajude. Fico no aguardo de uma solução. Já tentei resolver pelo chat, sem sucesso."
+      },
+      "response": {
+        "ticket_id": "TK-00004",
+        "order_number": "#732789",
+        "product": null
+      }
+    },
+    {
+      "request": {
+        "ticket_id": "TK-00007",
+        "text": "Não consigo acompanhar o rastreio da entrega de o notebook 14 polegadas. Fico no aguardo de uma solução. Podem me ajudar, por favor? Já tentei resolver pelo chat, sem sucesso."
+      },
+      "response": {
+        "ticket_id": "TK-00007",
+        "order_number": null,
+        "product": "notebook 14 polegadas"
+      }
+    },
+    {
+      "request": {
+        "ticket_id": "TK-00011",
+        "text": "Queria elogiar o atendimento que recebi semana passada. Referente ao pedido nº 942960. Vou abrir uma reclamação no Procon. Já tentei resolver pelo chat, sem sucesso."
+      },
+      "response": {
+        "ticket_id": "TK-00011",
+        "order_number": "#942960",
+        "product": null
+      }
+    },
+    {
+      "request": {
+        "ticket_id": "TK-00012",
+        "text": "Quero atualizar o cadastro com meu novo endereço de e-mail. É só uma dúvida. Obrigado desde já. Aguardo retorno. Fico no aguardo de uma solução. Sou cliente da loja há bastante tempo."
+      },
+      "response": {
+        "ticket_id": "TK-00012",
+        "order_number": null,
+        "product": null
+      }
+    },
+    {
+      "request": {
+        "ticket_id": "TK-00015",
+        "text": "Tenho aqui a nota fiscal 197527. Preciso fazer a troca do pedido 972600 porque o tamanho não serviu. Podem me ajudar, por favor? Aguardo retorno. Fico no aguardo de uma solução."
+      },
+      "response": {
+        "ticket_id": "TK-00015",
+        "order_number": "#972600",
+        "product": null
+      }
+    },
+    {
+      "request": {
+        "ticket_id": "TK-00021",
+        "text": "Fiz o pix de o produto e o pagamento consta como pendente. Referente ao pedido nº 761286. Prefiro contato por e-mail. Sou cliente da loja há bastante tempo."
+      },
+      "response": {
+        "ticket_id": "TK-00021",
+        "order_number": "#761286",
+        "product": null
+      }
+    }
+  ],
+  "reply_suggestion": [
+    {
+      "request": {
+        "ticket_id": "TK-00042",
+        "text": "Meu pedido #481516 não chegou e já passou do prazo, urgente"
+      },
+      "response": {
+        "ticket_id": "TK-00042",
+        "suggestion": "Olá! Sinto muito pelo transtorno com a entrega do seu pedido.\n\nCaso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nSe preferir, também é possível solicitar o cancelamento com reembolso integral.\n\nJá abri uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nO prazo de retorno da transportadora costuma ser de até dois dias úteis.\n\nAssim que tivermos a posição atualizada, você recebe um aviso por e-mail.\n\nReforçando o ponto 1: caso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nReforçando o ponto 2: se preferir, também é possível solicitar o cancelamento com reembolso integral.\n\nReforçando o ponto 3: já abri uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nReforçando o ponto 4: o prazo de retorno da transportadora costuma ser de até dois dias úteis.\n\nReforçando o ponto 5: assim que tivermos a posição atualizada, você recebe um aviso por e-mail.\n\nReforçando o ponto 1: caso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nReforçando o ponto 2: se preferir, também é possível solicitar o cancelamento com reembolso integral.\n\nReforçando o ponto 3: já abri uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nReforçando o ponto 4: o prazo de retorno da transportadora costuma ser de até dois dias úteis.\n\nReforçando o ponto 5: assim que tivermos a posição atualizada, você recebe um aviso por e-mail.\n\nReforçando o ponto 1: caso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nReforçando o ponto 2: se preferir, também é possível solicitar o cancelamento com reembolso integral.\n\nReforçando o ponto 3: já abri uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nReforçando o ponto 4: o prazo de retorno da transportadora costuma ser de até dois dias úteis.\n\nReforçando o ponto 5: assim que tivermos a posição atualizada, você recebe um aviso por e-mail.\n\nReforçando o ponto 1: caso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nReforçando o ponto 2: se preferir, também é possível solicitar o cancelamento com reembolso integral.\n\nReforçando o ponto 3: já abri uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nFico à disposição para qualquer outra dúvida. Um abraço, equipe de atendimento."
+      }
+    },
+    {
+      "request": {
+        "ticket_id": "TK-00012",
+        "text": "Quero atualizar o cadastro com meu novo endereço de e-mail. É só uma dúvida. Obrigado desde já. Aguardo retorno. Fico no aguardo de uma solução. Sou cliente da loja há bastante tempo."
+      },
+      "response": {
+        "ticket_id": "TK-00012",
+        "suggestion": "Olá! Obrigado por entrar em contato com a nossa loja.\n\nSe precisar complementar alguma informação, basta responder este atendimento.\n\nNossa central também atende pelo chat, de segunda a sábado.\n\nAgradecemos a paciência e a confiança na nossa loja.\n\nRegistrei a sua solicitação e ela já está com a equipe responsável.\n\nVocê recebe um retorno por e-mail em até dois dias úteis.\n\nReforçando o ponto 1: se precisar complementar alguma informação, basta responder este atendimento.\n\nReforçando o ponto 2: nossa central também atende pelo chat, de segunda a sábado.\n\nReforçando o ponto 3: agradecemos a paciência e a confiança na nossa loja.\n\nReforçando o ponto 4: registrei a sua solicitação e ela já está com a equipe responsável.\n\nReforçando o ponto 5: você recebe um retorno por e-mail em até dois dias úteis.\n\nReforçando o ponto 1: se precisar complementar alguma informação, basta responder este atendimento.\n\nReforçando o ponto 2: nossa central também atende pelo chat, de segunda a sábado.\n\nReforçando o ponto 3: agradecemos a paciência e a confiança na nossa loja.\n\nReforçando o ponto 4: registrei a sua solicitação e ela já está com a equipe responsável.\n\nReforçando o ponto 5: você recebe um retorno por e-mail em até dois dias úteis.\n\nReforçando o ponto 1: se precisar complementar alguma informação, basta responder este atendimento.\n\nReforçando o ponto 2: nossa central também atende pelo chat, de segunda a sábado.\n\nReforçando o ponto 3: agradecemos a paciência e a confiança na nossa loja.\n\nReforçando o ponto 4: registrei a sua solicitação e ela já está com a equipe responsável.\n\nReforçando o ponto 5: você recebe um retorno por e-mail em até dois dias úteis.\n\nReforçando o ponto 1: se precisar complementar alguma informação, basta responder este atendimento.\n\nReforçando o ponto 2: nossa central também atende pelo chat, de segunda a sábado.\n\nReforçando o ponto 3: agradecemos a paciência e a confiança na nossa loja.\n\nReforçando o ponto 4: registrei a sua solicitação e ela já está com a equipe responsável.\n\nReforçando o ponto 5: você recebe um retorno por e-mail em até dois dias úteis.\n\nReforçando o ponto 1: se precisar complementar alguma informação, basta responder este atendimento.\n\nReforçando o ponto 2: nossa central também atende pelo chat, de segunda a sábado.\n\nReforçando o ponto 3: agradecemos a paciência e a confiança na nossa loja.\n\nFico à disposição para qualquer outra dúvida. Um abraço, equipe de atendimento."
+      }
+    }
+  ],
+  "topics_report": [
+    {
+      "request": {
+        "start": "2026-08-01",
+        "end": "2026-08-01"
+      },
+      "response": {
+        "start": "2026-08-01",
+        "end": "2026-08-01",
+        "total_tickets": 137,
+        "topics": [
+          {
+            "topic": "Problema no rastreio",
+            "count": 20,
+            "examples": [
+              "TK-00001",
+              "TK-00007",
+              "TK-00008"
+            ]
+          },
+          {
+            "topic": "Pedido extraviado",
+            "count": 15,
+            "examples": [
+              "TK-00005",
+              "TK-00006",
+              "TK-00009"
+            ]
+          },
+          {
+            "topic": "Troca por tamanho",
+            "count": 11,
+            "examples": [
+              "TK-00015",
+              "TK-00039",
+              "TK-00045"
+            ]
+          },
+          {
+            "topic": "Arrependimento de compra",
+            "count": 9,
+            "examples": [
+              "TK-00022",
+              "TK-00034",
+              "TK-00044"
+            ]
+          },
+          {
+            "topic": "Estorno pendente",
+            "count": 9,
+            "examples": [
+              "TK-00024",
+              "TK-00033",
+              "TK-00046"
+            ]
+          },
+          {
+            "topic": "Outros assuntos",
+            "count": 9,
+            "examples": [
+              "TK-00003",
+              "TK-00011",
+              "TK-00017"
+            ]
+          },
+          {
+            "topic": "Pix não reconhecido",
+            "count": 9,
+            "examples": [
+              "TK-00021",
+              "TK-00023",
+              "TK-00050"
+            ]
+          },
+          {
+            "topic": "Problema com boleto",
+            "count": 9,
+            "examples": [
+              "TK-00020",
+              "TK-00027",
+              "TK-00029"
+            ]
+          },
+          {
+            "topic": "Atraso na entrega",
+            "count": 8,
+            "examples": [
+              "TK-00010",
+              "TK-00025",
+              "TK-00028"
+            ]
+          },
+          {
+            "topic": "Defeito de fabricação",
+            "count": 8,
+            "examples": [
+              "TK-00035",
+              "TK-00041",
+              "TK-00071"
+            ]
+          },
+          {
+            "topic": "Produto não liga",
+            "count": 8,
+            "examples": [
+              "TK-00018",
+              "TK-00030",
+              "TK-00036"
+            ]
+          },
+          {
+            "topic": "Cobrança duplicada",
+            "count": 6,
+            "examples": [
+              "TK-00058",
+              "TK-00099",
+              "TK-00102"
+            ]
+          },
+          {
+            "topic": "Produto danificado",
+            "count": 6,
+            "examples": [
+              "TK-00002",
+              "TK-00040",
+              "TK-00048"
+            ]
+          },
+          {
+            "topic": "Acesso à conta",
+            "count": 5,
+            "examples": [
+              "TK-00012",
+              "TK-00014",
+              "TK-00072"
+            ]
+          },
+          {
+            "topic": "Cupom de desconto",
+            "count": 5,
+            "examples": [
+              "TK-00004",
+              "TK-00107",
+              "TK-00108"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "start": "2026-08-01",
+        "end": "2026-08-02"
+      },
+      "response": {
+        "start": "2026-08-01",
+        "end": "2026-08-02",
+        "total_tickets": 274,
+        "topics": [
+          {
+            "topic": "Problema no rastreio",
+            "count": 39,
+            "examples": [
+              "TK-00001",
+              "TK-00007",
+              "TK-00008"
+            ]
+          },
+          {
+            "topic": "Pedido extraviado",
+            "count": 33,
+            "examples": [
+              "TK-00005",
+              "TK-00006",
+              "TK-00009"
+            ]
+          },
+          {
+            "topic": "Problema com boleto",
+            "count": 20,
+            "examples": [
+              "TK-00020",
+              "TK-00027",
+              "TK-00029"
+            ]
+          },
+          {
+            "topic": "Defeito de fabricação",
+            "count": 18,
+            "examples": [
+              "TK-00035",
+              "TK-00041",
+              "TK-00071"
+            ]
+          },
+          {
+            "topic": "Pix não reconhecido",
+            "count": 18,
+            "examples": [
+              "TK-00021",
+              "TK-00023",
+              "TK-00050"
+            ]
+          },
+          {
+            "topic": "Troca por tamanho",
+            "count": 18,
+            "examples": [
+              "TK-00015",
+              "TK-00039",
+              "TK-00045"
+            ]
+          },
+          {
+            "topic": "Arrependimento de compra",
+            "count": 17,
+            "examples": [
+              "TK-00022",
+              "TK-00034",
+              "TK-00044"
+            ]
+          },
+          {
+            "topic": "Atraso na entrega",
+            "count": 17,
+            "examples": [
+              "TK-00010",
+              "TK-00025",
+              "TK-00028"
+            ]
+          },
+          {
+            "topic": "Outros assuntos",
+            "count": 17,
+            "examples": [
+              "TK-00003",
+              "TK-00011",
+              "TK-00017"
+            ]
+          },
+          {
+            "topic": "Produto danificado",
+            "count": 14,
+            "examples": [
+              "TK-00002",
+              "TK-00040",
+              "TK-00048"
+            ]
+          },
+          {
+            "topic": "Produto não liga",
+            "count": 14,
+            "examples": [
+              "TK-00018",
+              "TK-00030",
+              "TK-00036"
+            ]
+          },
+          {
+            "topic": "Cobrança duplicada",
+            "count": 13,
+            "examples": [
+              "TK-00058",
+              "TK-00099",
+              "TK-00102"
+            ]
+          },
+          {
+            "topic": "Estorno pendente",
+            "count": 13,
+            "examples": [
+              "TK-00024",
+              "TK-00033",
+              "TK-00046"
+            ]
+          },
+          {
+            "topic": "Cupom de desconto",
+            "count": 12,
+            "examples": [
+              "TK-00004",
+              "TK-00107",
+              "TK-00108"
+            ]
+          },
+          {
+            "topic": "Acesso à conta",
+            "count": 11,
+            "examples": [
+              "TK-00012",
+              "TK-00014",
+              "TK-00072"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "path": "/tickets/classification",
+      "request": {
+        "ticket_id": "TK-1"
+      },
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "text"
+            ],
+            "msg": "Field required",
+            "input": {
+              "ticket_id": "TK-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "/tickets/classification",
+      "request": {
+        "ticket_id": "TK-1",
+        "text": ""
+      },
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "string_too_short",
+            "loc": [
+              "body",
+              "text"
+            ],
+            "msg": "String should have at least 1 character",
+            "input": "",
+            "ctx": {
+              "min_length": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "/tickets/reply-suggestion",
+      "request": {
+        "ticket_id": "",
+        "text": "Meu pedido não chegou"
+      },
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "string_too_short",
+            "loc": [
+              "body",
+              "ticket_id"
+            ],
+            "msg": "String should have at least 1 character",
+            "input": "",
+            "ctx": {
+              "min_length": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "/tickets/extraction",
+      "request": {
+        "ticket_id": "TK-1",
+        "text": 123
+      },
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "string_type",
+            "loc": [
+              "body",
+              "text"
+            ],
+            "msg": "Input should be a valid string",
+            "input": 123
+          }
+        ]
+      }
+    },
+    {
+      "path": "/reports/topics",
+      "request": {
+        "start": "2026-08-31",
+        "end": "2026-08-01"
+      },
+      "status": 422,
+      "response": {
+        "detail": "A data inicial é posterior à data final"
+      }
+    },
+    {
+      "path": "/reports/topics",
+      "request": {
+        "start": "2026-02-30",
+        "end": "2026-03-01"
+      },
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "date_from_datetime_parsing",
+            "loc": [
+              "body",
+              "start"
+            ],
+            "msg": "Input should be a valid date or datetime, day value is outside expected range",
+            "input": "2026-02-30",
+            "ctx": {
+              "error": "day value is outside expected range"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
