@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660" font-family="Helvetica, Arial, sans-serif" font-size="12">
+<rect width="960" height="660" fill="#ffffff"/>
+<text x="70" y="32" font-size="17" font-weight="bold">Acoplamento de app/helpdesk: main</text>
+<text x="70" y="52" fill="#555">A (abstração) × I (instabilidade). Distância D = |A + I − 1| até a Main Sequence.</text>
+<polygon points="70,590 330.0,590 70,330.0" fill="#f8d7d3"/>
+<polygon points="590,70 330.0,70 590,330.0" fill="#fdecc8"/>
+<text x="80.4" y="569.2" fill="#a33">zona de dor</text>
+<text x="480.8" y="90.80000000000001" fill="#8a5a00">zona de inutilidade</text>
+<rect x="70" y="70" width="520" height="520" fill="none" stroke="#333"/>
+<line x1="70" y1="590" x2="70" y2="595" stroke="#333"/>
+<text x="70" y="610" text-anchor="middle">0</text>
+<line x1="65" y1="590" x2="70" y2="590" stroke="#333"/>
+<text x="61" y="594" text-anchor="end">0</text>
+<line x1="200.0" y1="590" x2="200.0" y2="595" stroke="#333"/>
+<text x="200.0" y="610" text-anchor="middle">0.25</text>
+<line x1="65" y1="460.0" x2="70" y2="460.0" stroke="#333"/>
+<text x="61" y="464.0" text-anchor="end">0.25</text>
+<line x1="330.0" y1="590" x2="330.0" y2="595" stroke="#333"/>
+<text x="330.0" y="610" text-anchor="middle">0.5</text>
+<line x1="65" y1="330.0" x2="70" y2="330.0" stroke="#333"/>
+<text x="61" y="334.0" text-anchor="end">0.5</text>
+<line x1="460.0" y1="590" x2="460.0" y2="595" stroke="#333"/>
+<text x="460.0" y="610" text-anchor="middle">0.75</text>
+<line x1="65" y1="200.0" x2="70" y2="200.0" stroke="#333"/>
+<text x="61" y="204.0" text-anchor="end">0.75</text>
+<line x1="590" y1="590" x2="590" y2="595" stroke="#333"/>
+<text x="590" y="610" text-anchor="middle">1</text>
+<line x1="65" y1="70" x2="70" y2="70" stroke="#333"/>
+<text x="61" y="74" text-anchor="end">1</text>
+<line x1="70" y1="70" x2="590" y2="590" stroke="#2b6cb0" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="361.20000000000005" y="340.40000000000003" fill="#2b6cb0" transform="rotate(45 361.20000000000005 340.40000000000003)">Main Sequence (A + I = 1)</text>
+<text x="330.0" y="632" text-anchor="middle" font-weight="bold">I (instabilidade)</text>
+<text x="25" y="330.0" text-anchor="middle" font-weight="bold" transform="rotate(-90 25 330.0)">A (abstração)</text>
+<text x="615" y="80" font-weight="bold">Componentes (I, A, D)</text>
+<circle cx="70.0" cy="590.0" r="7" fill="#c53030" fill-opacity="0.85"/>
+<text x="70.0" y="594.0" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">1</text>
+<text x="615" y="97" fill="#c53030">1. schemas (0.00, 0.00, 1.00)</text>
+<circle cx="70.0" cy="241.59999999999997" r="7" fill="#2f855a" fill-opacity="0.85"/>
+<text x="70.0" y="245.59999999999997" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">2</text>
+<text x="615" y="114" fill="#2f855a">2. ports (0.00, 0.67, 0.33)</text>
+<circle cx="330.0" cy="590.0" r="7" fill="#2f855a" fill-opacity="0.85"/>
+<text x="330.0" y="594.0" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">3</text>
+<text x="615" y="131" fill="#2f855a">3. gateway (0.50, 0.00, 0.50)</text>
+<text x="615" y="148" fill="#2f855a">3. jobs (0.50, 0.00, 0.50)</text>
+<text x="615" y="165" fill="#2f855a">3. tickets (0.50, 0.00, 0.50)</text>
+<circle cx="418.40000000000003" cy="590.0" r="7" fill="#2f855a" fill-opacity="0.85"/>
+<text x="418.40000000000003" y="594.0" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">4</text>
+<text x="615" y="182" fill="#2f855a">4. classification (0.67, 0.00, 0.33)</text>
+<text x="615" y="199" fill="#2f855a">4. extraction (0.67, 0.00, 0.33)</text>
+<text x="615" y="216" fill="#2f855a">4. report (0.67, 0.00, 0.33)</text>
+<text x="615" y="233" fill="#2f855a">4. suggestion (0.67, 0.00, 0.33)</text>
+<circle cx="590.0" cy="590.0" r="7" fill="#2f855a" fill-opacity="0.85"/>
+<text x="590.0" y="594.0" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">5</text>
+<text x="615" y="250" fill="#2f855a">5. main (1.00, 0.00, 0.00)</text>
+<text x="615" y="278" fill="#c53030">● na zona de dor</text>
+<text x="615" y="295" fill="#2f855a">● fora da zona de dor</text>
+</svg>

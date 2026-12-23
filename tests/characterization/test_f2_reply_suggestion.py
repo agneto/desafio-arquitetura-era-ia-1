@@ -1,8 +1,12 @@
-"""F2: POST /tickets/reply-suggestion fixa o texto completo da sugestão da v1 (resposta síncrona)."""
+"""F2: POST /tickets/reply-suggestion. Na main, a sugestão chega em streaming (SSE).
+
+O contrato mudou de propósito (requisito 6). O conteúdo não mudou: a soma dos trechos é exatamente
+o texto que a v1 devolvia de uma vez, e os erros de entrada continuam iguais.
+"""
 
 import unittest
 
-from _http import fixture, post, reset_provider
+from _http import fixture, post, post_stream, reset_provider
 
 
 class ReplySuggestionCharacterization(unittest.TestCase):
@@ -11,12 +15,14 @@ class ReplySuggestionCharacterization(unittest.TestCase):
         reset_provider()
         cls.data = fixture()
 
-    def test_responde_o_mesmo_corpo_da_v1(self):
+    def test_os_trechos_formam_o_mesmo_texto_da_v1(self):
         for case in self.data["reply_suggestion"]:
             with self.subTest(ticket=case["request"]["ticket_id"]):
-                status, body = post("/tickets/reply-suggestion", case["request"])
+                status, content_type, text, events = post_stream("/tickets/reply-suggestion", case["request"])
                 self.assertEqual(status, 200)
-                self.assertEqual(body, case["response"])
+                self.assertTrue(content_type.startswith("text/event-stream"))
+                self.assertEqual(text, case["response"]["suggestion"])
+                self.assertEqual(events, [("end", {"ticket_id": case["response"]["ticket_id"]})])
 
     def test_erros_de_entrada(self):
         for case in self.data["errors"]:
