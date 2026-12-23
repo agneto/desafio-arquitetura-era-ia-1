@@ -43,6 +43,8 @@ services:
       FAKE_ANTHROPIC_KEY: ${FAKE_ANTHROPIC_KEY}
       LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
       HELPDESK_GATEWAY_KEY: ${HELPDESK_GATEWAY_KEY}
+      DEMO_BUDGET_KEY: ${DEMO_BUDGET_KEY}
+      DEMO_RPM_KEY: ${DEMO_RPM_KEY}
       DATABASE_URL: postgresql://litellm:${GATEWAY_DB_PASSWORD}@gateway-db:5432/litellm
     volumes:
       - ./gateway:/gateway:ro

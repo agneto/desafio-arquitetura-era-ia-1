@@ -60,7 +60,18 @@ def main() -> None:
         if status != 200:
             raise SystemExit(f"gateway: falha ao preparar a chave {spec.get('key_alias')}: {status} {answer}")
         print(f"gateway: chave {spec.get('key_alias')} {action}", flush=True)
+    warm_up(env_value(keys[0]["key"]))
     open("/tmp/keys-ready", "w").close()
+
+
+def warm_up(app_key: str) -> None:
+    """Aquece a autenticação da chave da aplicação (lida do banco e guardada em cache) sem chamar
+    nenhum provider, para a primeira requisição real não pagar esse custo. Falhar aqui não é fatal."""
+    request = urllib.request.Request(PROXY + "/v1/models", headers={"Authorization": f"Bearer {app_key}"})
+    try:
+        urllib.request.urlopen(request, timeout=30).close()
+    except Exception as error:
+        print(f"gateway: aquecimento ignorado ({error})", flush=True)
 
 
 if __name__ == "__main__":
