@@ -7,7 +7,7 @@ keys:
   - key_alias: helpdesk-app
     key: os.environ/HELPDESK_GATEWAY_KEY
     models: [ticket-classification, reply-suggestion, topics-report, order-extraction]
-    max_budget: 50
+    max_budget: 100
     budget_duration: 30d
     rpm_limit: 600
 
