@@ -6,8 +6,14 @@ ANTHROPIC_API_KEY = os.environ["FAKE_ANTHROPIC_KEY"]
 OPENAI_BASE_URL = "http://provider-fake:8090/openai/v1"
 ANTHROPIC_BASE_URL = "http://provider-fake:8090/anthropic"
 
-# A classificação e a extração rodam na OpenAI; a sugestão e o relatório, na Anthropic.
-CLASSIFICATION_MODEL = "gpt-fake-large"
+# AI Gateway: endereço e chave virtual da aplicação.
+GATEWAY_URL = os.environ["GATEWAY_URL"]
+GATEWAY_API_KEY = os.environ["GATEWAY_API_KEY"]
+
+# Capacidades lógicas pedidas ao gateway (o modelo físico fica na configuração do gateway).
+CLASSIFICATION_CAPABILITY = "ticket-classification"
+
+# Ainda não migradas (piloto): a extração roda na OpenAI; a sugestão e o relatório, na Anthropic.
 EXTRACTION_MODEL = "gpt-fake-large"
 SUGGESTION_MODEL = "claude-fake-large"
 REPORT_MODEL = "claude-fake-large"

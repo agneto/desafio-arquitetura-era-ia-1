@@ -17,7 +17,10 @@ services:
 
   app:
     build: ./app
-    env_file: .env
+    env_file: .env   # piloto: as features ainda não migradas falam direto com os providers
+    environment:
+      GATEWAY_URL: http://gateway:4000/v1
+      GATEWAY_API_KEY: ${HELPDESK_GATEWAY_KEY}
     volumes:
       - ./data:/data:ro
     healthcheck:
@@ -28,3 +31,43 @@ services:
     depends_on:
       provider-fake:
         condition: service_healthy
+      gateway:
+        condition: service_healthy
+
+  # AI Gateway: LiteLLM Proxy. Configuração versionada em gateway/ (ADR 0002).
+  gateway:
+    image: ghcr.io/berriai/litellm:v1.102.1
+    entrypoint: ["/gateway/start.sh"]
+    environment:
+      FAKE_OPENAI_KEY: ${FAKE_OPENAI_KEY}
+      FAKE_ANTHROPIC_KEY: ${FAKE_ANTHROPIC_KEY}
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
+      HELPDESK_GATEWAY_KEY: ${HELPDESK_GATEWAY_KEY}
+      DATABASE_URL: postgresql://litellm:${GATEWAY_DB_PASSWORD}@gateway-db:5432/litellm
+    volumes:
+      - ./gateway:/gateway:ro
+    ports:
+      - "4000:4000"
+    healthcheck:
+      test: ["CMD", "python", "/gateway/healthcheck.py"]
+      interval: 3s
+      timeout: 5s
+      retries: 100
+    depends_on:
+      gateway-db:
+        condition: service_healthy
+      provider-fake:
+        condition: service_healthy
+
+  # Banco do gateway: chaves virtuais e gasto por chave (ADR 0007).
+  gateway-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: litellm
+      POSTGRES_PASSWORD: ${GATEWAY_DB_PASSWORD}
+      POSTGRES_DB: litellm
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U litellm -d litellm"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
